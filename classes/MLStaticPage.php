@@ -44,6 +44,11 @@ class MLStaticPage extends MLCmsObject
             return $placeholders;
         }
 
+        // Winter.Pages reads the placeholders as text, so contents with Twig syntax can be read back
+        if (method_exists(\Winter\Pages\Classes\Page::class, 'parsePlaceholders')) {
+            return $this->attributes['placeholders'] = \Winter\Pages\Classes\Page::parsePlaceholders($this->code);
+        }
+
         $bodyNode = $this->getTwigNodeTree($this->code)->getNode('body')->getNode(0);
         if ($bodyNode instanceof \Cms\Twig\PutNode) {
             $bodyNode = [$bodyNode];
